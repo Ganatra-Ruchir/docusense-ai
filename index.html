@@ -167,64 +167,46 @@ section{padding:30px 0;scroll-margin-top:66px}.section-head{text-align:left;marg
 @media(max-width:1050px){.app-grid{grid-template-columns:minmax(200px,1fr) minmax(0,2fr)}.app-grid>.panel:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--border);border-radius:0 0 14px 14px}.panel:first-child{border-radius:14px 0 0 0}.cards3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.wrap,nav.topnav .inner{padding-left:16px;padding-right:16px}header.hero .wrap{grid-template-columns:1fr;gap:10px}header.hero .hero-badges{grid-column:1;grid-row:auto;gap:6px}.hero-badges .badge{padding:8px;min-height:42px;font-size:11px}header.hero h1{font-size:32px}header.hero p.sub{font-size:13px}.app-grid{grid-template-columns:1fr;min-height:0}.panel + .panel{border-left:0;border-top:1px solid var(--border)}.panel:first-child{border-radius:14px 14px 0 0}.chat-col{min-height:300px}.cards3{grid-template-columns:1fr}.section-head h2{font-size:23px}.pnode{min-width:110px}.parrow{display:none}nav.topnav .links{order:3;width:100%;justify-content:space-between}.navcta{font-size:12px}.brand{font-size:17px}}
 
+
+/* Workspace-first design: horizontal navigation, no permanent sidebars */
+body{background:#f5f6f8}.wrap{max-width:1500px;padding:0 24px}.topnav .inner{max-width:1500px!important;gap:14px}.topnav .links{margin-left:auto;display:flex;gap:5px!important;flex-wrap:wrap;justify-content:flex-end}.topnav .links a{font-size:13px;padding:8px 12px;border-radius:7px;white-space:nowrap}.topnav .links a[aria-current=page]{color:#244eb1;background:#e9eefb}.topnav .links a:hover{background:#edf1f8}.brand{flex-shrink:0}.navcta{display:none}.hero{display:none!important}section{padding:20px 0}#app{padding-top:18px}.section-head{margin:0 0 12px}.section-head h2{font-size:25px}.section-head p{font-size:13px}.section-head .tag{display:none}.app-grid{display:flex;flex-direction:column;gap:12px;min-height:0;border:0;background:transparent;box-shadow:none;margin-top:10px}.app-grid .panel{border:1px solid var(--border);border-radius:10px;background:#fff;padding:14px;min-width:0}.app-grid .panel h3{font-size:14px;letter-spacing:0}.library-panel{display:grid;grid-template-columns:minmax(160px,1fr) minmax(200px,1.5fr) minmax(180px,1fr);gap:12px;align-items:start}.library-panel>h3{grid-column:1/-1;margin:0!important}.library-panel .dropzone{margin:0;padding:12px}.library-panel .dropzone .ico{display:none}.library-panel .doclist{margin:0;max-height:150px;overflow:auto}.library-panel .upload-controls{display:grid;gap:6px}.library-panel .upload-controls button{margin:0!important;width:100%}.library-panel .access-controls h3{margin:0 0 6px!important;font-size:12px}.library-panel .role-note{margin:6px 0 0;font-size:11px}.app-grid .chat-col{min-height:290px;display:flex;flex-direction:column}.chat-col #chatlog{min-height:155px;max-height:400px;flex:1}.chat-col .askrow{margin-top:0}.askrow input{flex:1;padding:10px 12px}.askrow .btn{min-width:72px}.source-panel #sourcesPanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px}.src-item{margin:0}.source-panel h3{margin-bottom:8px}.research-tools{padding:12px;margin:10px 0;border-radius:10px;box-shadow:none}.research-tools summary{cursor:pointer;font-size:13px;font-weight:650;display:flex;justify-content:space-between;align-items:center}.research-tools summary:after{content:"+";font-size:17px;color:var(--accent)}.research-tools[open] summary:after{content:"−"}.research-tools .research-controls{margin-top:12px}.research-title,.research-orbit{display:none}.research-actions{margin-top:10px}.research-desk{margin-top:0}.research-desk section{border-radius:10px}.research-hint{font-size:12px}.page-view[hidden],.research-desk[hidden]{display:none!important}#research-page{padding:18px 0}.pipeline{margin:12px 0}.cards3{gap:10px}.pnode .ico,.card .ico{display:none}.pnode{max-width:none}.card{border-radius:10px}.disclaimer{margin:12px 0}.status-line{gap:12px}.loading-bar{margin:5px 0}.msg.system{padding:10px}.btn,.navcta{min-height:36px}.btn-sm{min-height:34px}.btn:hover{filter:none}.btn-primary:hover{background:#1c419b}.research-desk section{min-width:0}.section-head p{max-width:850px}.foot-grid{font-size:12px}.footer-links{margin-left:auto}footer{padding:14px 0}
+@media(max-width:800px){.library-panel{grid-template-columns:1fr 1fr}.library-panel .access-controls{grid-column:1/-1}.research-controls,.research-desk{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.wrap,nav.topnav .inner{padding-left:12px;padding-right:12px}.topnav .inner{gap:8px;flex-wrap:wrap}.topnav .links{width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:4px!important}.topnav .links a{text-align:center;white-space:normal;min-height:44px;display:grid;place-items:center;font-size:12px;padding:6px}.library-panel,.research-controls,.research-desk{grid-template-columns:1fr}.library-panel .access-controls{grid-column:auto}.app-grid .panel{padding:11px}.chat-col #chatlog{max-height:320px}.askrow{gap:6px}.btn,.btn-sm{min-height:44px}.section-head h2{font-size:22px}.topnav{position:static!important}.source-panel #sourcesPanel{grid-template-columns:1fr}.pipeline{display:grid;grid-template-columns:1fr 1fr}.pnode{min-width:0}.status-line{font-size:11px}}
+
 </style>
 </head>
 <body>
 
 <nav class="topnav">
   <div class="inner">
-    <div class="brand"><span class="dot"></span> DocuSense AI V2</div>
-    <div class="links">
-      <a href="#app">Try it</a>
-      <a href="#pipeline">How it works</a>
-      <a href="#eval">Evaluation</a>
-      <a href="#readme-note">Architecture</a>
-    </div>
-    <a class="navcta" href="#app">Ask a question →</a>
+    <div class="brand"><span class="dot"></span> DocuSense AI</div>
+    <div class="links"><a href="#app">Workspace</a><a href="#research-page">Notebook</a><a href="#eval">Evaluation</a><a href="#pipeline">Architecture</a></div>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="kicker">● Runs live in this tab · no server · no API key</span>
-    <h1>Ask your documents.<br><span>Get cited answers.</span></h1>
-    <p class="sub">Upload documents, search their contents and get grounded answers with citations. Document processing and inference run locally in your browser.</p>
-    <div class="hero-badges">
-      <span class="badge">Semantic search · MiniLM-L6</span>
-      <span class="badge">Extractive QA · DistilBERT</span>
-      <span class="badge">Simulated access controls</span>
-      <span class="badge">Live evaluation suite</span>
-    </div>
-    <div class="hero-actions">
-      <button class="btn btn-primary" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Try the live demo</button>
-      <a class="btn btn-ghost" href="#pipeline">See the architecture</a>
-    </div>
-  </div>
-</header>
 
-<section id="app">
+
+<main><section id="app" class="page-view">
   <div class="wrap">
     <div class="section-head">
-      <div class="tag">Live system</div>
-      <h2>Upload. Ask. Verify.</h2>
-      <p>Load the bundled sample documents or drop in your own PDF/TXT/MD files. Every answer below is generated by models running in this tab right now.</p>
+      <h2>Document workspace</h2><p>Upload files, ask questions and verify cited answers. Processing runs in your browser.</p>
     </div>
 
-    <div class="status-line"><span id="modelStatus">Models load automatically as soon as you add a document (model downloads are cached in this browser after the first visit)</span><span id="modelPct"></span></div>
+    <div class="status-line"><span id="modelStatus">Models load when you add a document. First-time downloads may take a moment.</span><span id="modelPct"></span></div>
     <div class="loading-bar"><div class="fill" id="modelBar"></div></div>
     <p id="confLegend" style="font-size:11.5px; color:var(--dim); margin:6px 0 0;">Confidence: <span class="conf conf-high" style="padding:2px 7px;">high &gt;60%</span> <span class="conf conf-med" style="padding:2px 7px;">medium 30–60%</span> <span class="conf conf-low" style="padding:2px 7px;">low &lt;30%</span></p>
 
     <div class="app-grid">
       <!-- LEFT: documents -->
-      <div class="panel">
-        <h3>Document Library <span id="docCount">0</span></h3>
-        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload PDF, text or Markdown documents">
+      <div class="panel library-panel">
+        <h3>Document library <span id="docCount">0</span></h3>
+        <div class="upload-controls"><div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload PDF, text or Markdown documents">
           <div class="ico">📄</div>
           <p><b>Drop files</b> or click to upload<br>PDF, TXT, or MD · up to 10 MB per file</p>
           <input type="file" id="fileInput" multiple accept=".pdf,.txt,.md" style="display:none">
         </div>
-        <button class="btn btn-ghost btn-sm" style="width:100%; margin-bottom:16px;" id="loadSamplesBtn">＋ Load 3 sample documents</button>
-        <div class="doclist" id="docList"></div>
+        <button class="btn btn-ghost btn-sm" style="width:100%; margin-bottom:16px;" id="loadSamplesBtn">＋ Load 3 sample documents</button></div>
+        <div class="doclist" id="docList"></div><div class="access-controls">
 
         <h3 style="margin-top:22px;">Simulate access as</h3>
         <select class="roleselect" id="roleSelect">
@@ -232,7 +214,7 @@ section{padding:30px 0;scroll-margin-top:66px}.section-head{text-align:left;marg
           <option value="manager">👤 Manager</option>
           <option value="finance">💰 Finance team (full access)</option>
         </select>
-        <p class="role-note">This simulates row-level permissions: documents tagged <b>Restricted</b> are excluded from retrieval unless the active role is allowed to see them — enforced at the retrieval step, not just in the UI.</p>
+        <p class="role-note">Restricted documents are excluded from retrieval for roles without access. This is a demo, not production access control.</p></div>
       </div>
 
       <!-- CENTER: chat -->
@@ -249,7 +231,7 @@ section{padding:30px 0;scroll-margin-top:66px}.section-head{text-align:left;marg
       </div>
 
       <!-- RIGHT: sources -->
-      <div class="panel">
+      <div class="panel source-panel">
         <h3>Retrieved sources</h3>
         <div id="sourcesPanel"><p style="color:var(--dim); font-size:13px;">Sources for your most recent question will appear here, ranked by cosine similarity.</p></div>
       </div>
@@ -257,11 +239,12 @@ section{padding:30px 0;scroll-margin-top:66px}.section-head{text-align:left;marg
   </div>
 </section>
 
-<section id="pipeline">
+<section id="research-page" class="page-view" hidden><div class="wrap"><div class="section-head"><h2>Research notebook</h2><p>Save questions, capture findings and export notes.</p></div><div id="researchMount"></div></div></section>
+<section id="pipeline" class="page-view" hidden>
   <div class="wrap">
     <div class="section-head">
       <div class="tag">Architecture</div>
-      <h2>The full RAG pipeline, in your browser</h2>
+      <h2>Architecture</h2>
       <p>No server round-trip. Every step below executes on-device using WebAssembly (ONNX Runtime Web) via Transformers.js.</p>
     </div>
     <div class="pipeline">
@@ -285,11 +268,11 @@ section{padding:30px 0;scroll-margin-top:66px}.section-head{text-align:left;marg
   </div>
 </section>
 
-<section id="eval" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+<section id="eval" class="page-view" hidden style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
   <div class="wrap">
     <div class="section-head">
       <div class="tag">Evaluation harness</div>
-      <h2>Don't trust it — test it</h2>
+      <h2>Model evaluation</h2>
       <p>A fixed set of 6 golden question/document pairs with known expected answers, scored automatically against whatever is currently in the document library.</p>
     </div>
     <div style="text-align:center; margin-bottom:20px;">
@@ -306,7 +289,7 @@ section{padding:30px 0;scroll-margin-top:66px}.section-head{text-align:left;marg
   </div>
 </section>
 
-<section id="readme-note">
+<section id="readme-note" class="page-view" hidden>
   <div class="wrap">
     <div class="section-head">
       <div class="tag">Why this exists</div>
@@ -322,7 +305,7 @@ section{padding:30px 0;scroll-margin-top:66px}.section-head{text-align:left;marg
   </div>
 </section>
 
-<footer>
+</main><footer>
   <div class="wrap foot-grid">
     <div>DocuSense AI — built by <a href="https://github.com/Ganatra-Ruchir" target="_blank" rel="noopener">Ruchir Ganatra</a> · <a href="https://github.com/Ganatra-Ruchir/docusense-ai" target="_blank" rel="noopener">source on GitHub</a></div>
     <div>Transformers.js · PDF.js · Zero backend</div>
@@ -891,6 +874,18 @@ document.addEventListener('keydown', e => {
 $('dropzone').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fileInput').click();}});
 renderDocs();
 initWorkspace({state,askInput,askQuestion,roleSelect,roleCanSee,renderDocs});
+</script>
+<script>
+(function(){
+ const pages=['app','research-page','eval','pipeline','readme-note'];
+ function showPage(){
+   const hash=location.hash.slice(1);const page=pages.includes(hash)?hash:'app';
+   pages.forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=!(id===page||(page==='pipeline'&&id==='readme-note'));});
+   document.querySelectorAll('.topnav .links a').forEach(a=>{if(a.getAttribute('href')==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ }
+ window.addEventListener('hashchange',()=>{showPage();window.scrollTo(0,0);});showPage();
+ window.showDocWorkspace=function(){location.hash='app';showPage();};
+})();
 </script>
 </body>
 </html>
