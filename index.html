@@ -157,6 +157,16 @@
     .panel + .panel{border-left:none; border-top:1px solid var(--border);}
     .cards3{grid-template-columns:1fr;}
   }
+
+/* Paper intelligence — compact, light research workspace */
+:root{color-scheme:light;--bg:#f5f6f8;--surface:#fff;--surface2:#f7f8fa;--surface3:#edf0f5;--border:#dce1e9;--text:#17283e;--muted:#475b73;--dim:#53667e;--accent:#244eb1;--accent2:#147665;--warn:#8b5900;--danger:#b42318;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{font-size:14px;line-height:1.55;background:var(--bg)}.wrap{max-width:1440px;padding:0 28px}nav.topnav{background:#ffffffed;border-color:var(--border);backdrop-filter:blur(12px)}nav.topnav .inner{max-width:1440px;padding:14px 28px}.brand{font-size:19px;letter-spacing:-.035em;gap:10px}.brand .dot{width:25px;height:25px;background:linear-gradient(135deg,#244eb1,#147665);border-radius:7px;position:relative}.brand .dot:after{content:"";position:absolute;inset:5px 7px 5px 7px;border:1.5px solid white;border-radius:2px;border-bottom:3px solid white}.navcta{color:#fff;background:var(--accent);padding:9px 15px}
+header.hero{padding:30px 0 27px;text-align:left;background:radial-gradient(ellipse at 100% 0,#e6edf9 0,transparent 48%),#fff}header.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:8px 45px;align-items:center}header.hero .kicker{grid-column:1;justify-self:start;font-size:11px;letter-spacing:.035em;margin:0 0 3px;padding:5px 10px;background:#eaf7f0;border-color:#d4e9df}header.hero h1{grid-column:1;font-size:clamp(30px,3.3vw,46px);line-height:1.12;margin:0;letter-spacing:-.045em;max-width:760px}header.hero h1 span{color:var(--accent);background:none}header.hero p.sub{grid-column:1;font-size:14px;margin:3px 0 6px;max-width:660px}header.hero .hero-badges{grid-column:2;grid-row:1/5;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;align-content:center}.hero-badges .badge{background:#fff;border-color:#dce4ef;border-radius:12px;padding:14px 12px;min-height:64px;display:flex;align-items:center;box-shadow:0 3px 10px #263b5c06;color:var(--text);font-size:12px}.hero-actions{grid-column:1;justify-content:flex-start;margin-top:4px;gap:9px}.btn{border-radius:8px;padding:10px 17px;box-shadow:none;text-decoration:none}.btn-primary{background:var(--accent);color:white}.btn-ghost{background:#fff;color:var(--text);border-color:var(--border)}.btn-ghost:hover{background:#eaf0fa;border-color:#b7c7e3}.btn-sm{padding:8px 12px}.btn:disabled{opacity:.65}
+section{padding:30px 0;scroll-margin-top:66px}.section-head{text-align:left;margin:0 0 16px;max-width:none}.section-head .tag{font-size:10px;letter-spacing:.12em}.section-head h2{font-size:26px;line-height:1.15;margin:5px 0 5px;letter-spacing:-.04em}.section-head p{font-size:14px;margin:0;color:var(--muted)}#app{background:#f5f6f8;border-top:0;padding-top:24px}.status-line{font-size:11px}.loading-bar{background:#e2e8f0;height:4px}.app-grid{grid-template-columns:minmax(210px,.8fr) minmax(0,1.7fr) minmax(230px,.95fr);min-height:470px;margin-top:12px;border-radius:14px;box-shadow:0 8px 30px #22364d0b;align-items:stretch;overflow:visible}.panel{min-width:0;padding:17px;background:#fff}.panel:first-child{border-radius:14px 0 0 14px}.panel:last-child{border-radius:0 14px 14px 0}.panel h3{font-size:12px;letter-spacing:.025em;color:var(--text);margin-bottom:14px;text-transform:none}.panel + .panel{border-color:var(--border)}.chat-col{background:#fbfcfe}.dropzone{background:#f6f8fd;border-color:#b7c7e3;padding:19px 10px}.dropzone:hover,.dropzone.drag{background:#edf3ff}.doc-item,.src-item,.msg.bot{background:white;border-color:var(--border);border-radius:9px}.doc-item .name{max-width:100%;min-width:0}.doc-item .row1>*{min-width:0}.roleselect,.askrow input{background:#fff;border-color:#c9d4e5}.askrow input{min-width:0}.msg.user{color:#fff;background:#244eb1}.msg.system{color:var(--muted);background:#edf2f9;padding:12px 14px;border-radius:9px;align-self:stretch;max-width:100%;text-align:left}.src-item mark{background:#fce8a6;color:#332800}.src-item p,.msg,.doc-item{overflow-wrap:anywhere}.conf-high,.tag-public{color:#12624f;background:#e4f5ec}.conf-med,.tag-processing{color:#795000;background:#fff2d8}.conf-low,.tag-restricted{color:#a41e20;background:#fde8e7}.chip{background:#fff;color:#334e76;font-size:12px}.research-tools{background:#fff;border-color:var(--border);padding:18px}.research-title h3{font-size:21px;margin:4px 0 12px}.research-desk{gap:14px;margin-top:14px}.research-desk section{padding:17px}.research-controls input,.research-controls select,.research-desk textarea{background:#fff}.pipeline{margin:18px 0;gap:6px}.pnode,.card,.metric-box{background:#fff;border-color:var(--border);border-radius:12px}.pnode{padding:15px 10px}.card{padding:16px}.cards3{gap:12px}.card p{font-size:13px;overflow-wrap:anywhere}.metric-box{padding:12px 15px}table.evaltable{background:#fff}table.evaltable th{background:#edf1f8;color:var(--text)}footer{padding:22px 0;background:#fff}.disclaimer{text-align:left;background:#fff}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #244eb1;outline-offset:3px}
+@media(max-width:1050px){.app-grid{grid-template-columns:minmax(200px,1fr) minmax(0,2fr)}.app-grid>.panel:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--border);border-radius:0 0 14px 14px}.panel:first-child{border-radius:14px 0 0 0}.cards3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.wrap,nav.topnav .inner{padding-left:16px;padding-right:16px}header.hero .wrap{grid-template-columns:1fr;gap:10px}header.hero .hero-badges{grid-column:1;grid-row:auto;gap:6px}.hero-badges .badge{padding:8px;min-height:42px;font-size:11px}header.hero h1{font-size:32px}header.hero p.sub{font-size:13px}.app-grid{grid-template-columns:1fr;min-height:0}.panel + .panel{border-left:0;border-top:1px solid var(--border)}.panel:first-child{border-radius:14px 14px 0 0}.chat-col{min-height:300px}.cards3{grid-template-columns:1fr}.section-head h2{font-size:23px}.pnode{min-width:110px}.parrow{display:none}nav.topnav .links{order:3;width:100%;justify-content:space-between}.navcta{font-size:12px}.brand{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -177,13 +187,13 @@
 <header class="hero">
   <div class="wrap">
     <span class="kicker">● Runs live in this tab · no server · no API key</span>
-    <h1>Ask real questions of<br><span>real documents.</span> Get cited answers.</h1>
-    <p class="sub">DocuSense AI is a retrieval-augmented document intelligence system — parsing, embeddings, semantic search and extractive question-answering — that runs entirely client-side. Nothing you upload ever leaves this browser tab.</p>
+    <h1>Ask your documents.<br><span>Get cited answers.</span></h1>
+    <p class="sub">Upload documents, search their contents and get grounded answers with citations. Document processing and inference run locally in your browser.</p>
     <div class="hero-badges">
-      <span class="badge">🧠 Real sentence embeddings (MiniLM-L6)</span>
-      <span class="badge">🎯 Real extractive QA (DistilBERT-SQuAD)</span>
-      <span class="badge">🔒 Role-based access control</span>
-      <span class="badge">📊 Built-in evaluation harness</span>
+      <span class="badge">Semantic search · MiniLM-L6</span>
+      <span class="badge">Extractive QA · DistilBERT</span>
+      <span class="badge">Simulated access controls</span>
+      <span class="badge">Live evaluation suite</span>
     </div>
     <div class="hero-actions">
       <button class="btn btn-primary" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Try the live demo</button>
@@ -268,7 +278,7 @@
       <div class="pnode"><div class="ico">✅</div><b>Cite</b><span>Answer + confidence + source</span></div>
     </div>
     <div class="cards3">
-      <div class="card"><div class="ico">🛡️</div><h4>Honest by design</h4><p>If retrieval confidence is low, the system says so instead of guessing. Extractive answers can't hallucinate facts not present in your documents.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h4>Honest by design</h4><p>If retrieval confidence is low, the system says so instead of guessing. Extractive QA returns text spans from retrieved passages, but results can still be incorrect. Verify the cited source.</p></div>
       <div class="card"><div class="ico">⚡</div><h4>Measured, not assumed</h4><p>Every answer reports real latency and a real confidence score from the model — not a canned percentage.</p></div>
       <div class="card"><div class="ico">🔐</div><h4>Access-aware retrieval</h4><p>Restricted documents are filtered out of the candidate set before search runs, not after — the model never even sees them.</p></div>
     </div>
@@ -300,7 +310,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="tag">Why this exists</div>
-      <h2>Built against a real hiring checklist</h2>
+      <h2>Engineering details</h2>
       <p>This project follows a specific evaluation rubric: real architecture, real evaluation with baselines, honest error handling, and a working deployed demo — rather than a cosmetic chatbot UI.</p>
     </div>
     <div class="cards3">
