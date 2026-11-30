@@ -173,6 +173,9 @@ body{background:#f5f6f8}.wrap{max-width:1500px;padding:0 24px}.topnav .inner{max
 @media(max-width:800px){.library-panel{grid-template-columns:1fr 1fr}.library-panel .access-controls{grid-column:1/-1}.research-controls,.research-desk{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.wrap,nav.topnav .inner{padding-left:12px;padding-right:12px}.topnav .inner{gap:8px;flex-wrap:wrap}.topnav .links{width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:4px!important}.topnav .links a{text-align:center;white-space:normal;min-height:44px;display:grid;place-items:center;font-size:12px;padding:6px}.library-panel,.research-controls,.research-desk{grid-template-columns:1fr}.library-panel .access-controls{grid-column:auto}.app-grid .panel{padding:11px}.chat-col #chatlog{max-height:320px}.askrow{gap:6px}.btn,.btn-sm{min-height:44px}.section-head h2{font-size:22px}.topnav{position:static!important}.source-panel #sourcesPanel{grid-template-columns:1fr}.pipeline{display:grid;grid-template-columns:1fr 1fr}.pnode{min-width:0}.status-line{font-size:11px}}
 
+
+/* QA: controls always available, compact top library and accessible source names */
+.chat-col .research-tools{border:0;background:transparent;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--border);order:1}.chat-col>h3{order:0}.chat-col #chatlog{order:2}.chat-col .chips{order:3}.chat-col .askrow{order:4}.research-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.research-controls input,.research-controls select{font-size:12px;padding:7px;margin-top:4px;min-height:34px}.research-actions{margin-top:6px;gap:6px}.research-actions span{margin-left:auto}.research-hint:empty{display:none}.research-hint{margin:6px 0 0}.doc-item .rm{min-width:30px;min-height:30px}.src-item .h{gap:8px;align-items:flex-start}.src-item .h b{overflow-wrap:anywhere;min-width:0}.src-item .score{flex-shrink:0}.library-panel .doclist{min-height:0}.app-grid .chat-col{min-height:0}.chat-col #chatlog{min-height:100px}.app-grid .panel{box-shadow:none}.research-desk section{padding:14px}.research-list{margin-top:10px}.role-note{max-width:42ch}.research-desk section textarea{min-height:76px}.msg.system{font-size:12px}.app-grid .panel h3{margin-bottom:10px}@media(max-width:540px){.research-controls{grid-template-columns:1fr}.research-actions span{margin-left:0}.research-desk .research-heading{flex-wrap:wrap}.chat-col #chatlog{max-height:300px}.app-grid .panel h3{flex-wrap:wrap}.msg{max-width:100%}.doc-item .rm{min-width:44px;min-height:44px}}
 </style>
 </head>
 <body>
@@ -576,13 +579,10 @@ window.__askChip = (el) => { if(askBtn.disabled) return; askInput.value = el.tex
 // Bolds any word from the query (3+ letters) that appears in the snippet, so the
 // reader can see at a glance why this chunk was retrieved — not just trust the score.
 function highlightQueryTerms(snippet, query){
-  const terms = (query || '').split(/\W+/).filter(w => w.length >= 3);
-  let html = escapeHtml(snippet);
-  for(const term of terms){
-    const re = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig');
-    html = html.replace(re, '<mark>$1</mark>');
-  }
-  return html;
+  const terms=[...new Set((query||'').match(/[a-z0-9]{3,}/gi)||[])].sort((a,b)=>b.length-a.length);
+  if(!terms.length)return escapeHtml(snippet);
+  const pattern=new RegExp('('+terms.join('|')+')','ig');
+  return String(snippet).split(pattern).map((part,i)=>i%2?'<mark>'+escapeHtml(part)+'</mark>':escapeHtml(part)).join('');
 }
 
 function renderSources(results, query){
@@ -603,9 +603,9 @@ function addMsg(who, html){
 }
 
 /* ---------------- retrieval + QA ---------------- */
-async function retrieve(query, role, topK=5){
+async function retrieve(query, role, topK=5, scope=state.selectedDoc){
   const qvec = await embed(query);
-  const candidates = state.chunks.filter(c => c.embedding && roleCanSee(c.access, role) && (!state.selectedDoc || c.docId === state.selectedDoc));
+  const candidates = state.chunks.filter(c => c.embedding && roleCanSee(c.access, role) && (!scope || c.docId === scope));
   const scored = candidates.map(c => ({ ...c, score: cosine(qvec, c.embedding) }));
   scored.sort((a,b) => b.score - a.score);
   return scored.slice(0, topK);
@@ -671,6 +671,7 @@ async function askQuestion(){
   const thinkEl = document.getElementById(thinkingId);
   // Clearing chat while inference runs removes the pending response.
   if(!thinkEl) return;
+  if(roleSelect.value!==role){thinkEl.textContent='Access role changed. Ask again.';return;}
   if(results.some(r => r.docId && !state.docs.some(d => d.id === r.docId))) {
     thinkEl.textContent = 'A source document was removed. Please ask again.';
     sourcesPanel.textContent = 'Sources changed during this search.';
@@ -694,6 +695,7 @@ async function askQuestion(){
   }
   const latency = Math.round(performance.now() - t0);
   if(!thinkEl.isConnected) return;
+  if(roleSelect.value!==role){thinkEl.textContent='Access role changed. Ask again.';return;}
   if(results.some(r => r.docId && !state.docs.some(d => d.id === r.docId))) {
     thinkEl.textContent = 'A source document was removed. Please ask again.';
     sourcesPanel.textContent = 'Sources changed during this search.';
@@ -768,7 +770,7 @@ async function runEvaluation(){
 
   for(const g of applicable){
     const t0 = performance.now();
-    const results = await retrieve(g.q, 'finance', 5); // finance role sees everything for eval
+    const results = await retrieve(g.q, 'finance', 5, ''); // finance role sees everything for eval
     const top1 = results[0];
     const rank = results.findIndex(r => r.docName === g.doc);
     if(rank === 0) recall1++;
@@ -826,7 +828,7 @@ $('loadSamplesBtn').addEventListener('click', async () => {
 });
 
 const dropzone = $('dropzone'), fileInput = $('fileInput');
-dropzone.addEventListener('click', () => fileInput.click());
+dropzone.addEventListener('click', e => { if(e.target!==fileInput)fileInput.click(); });
 dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
 dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
 dropzone.addEventListener('drop', e => {
@@ -855,6 +857,8 @@ askBtn.addEventListener('click', askQuestion);
 askInput.addEventListener('keydown', e => { if(e.key === 'Enter') askQuestion(); });
 $('runEvalBtn').addEventListener('click', runEvaluation);
 roleSelect.addEventListener('change', () => {
+  sourcesPanel.textContent='Access role changed. Ask a new question to retrieve sources.';
+  chatlog.querySelectorAll('[id^="think-"]').forEach(el=>el.remove());
   addMsg('system', `Switched active role to "${roleSelect.options[roleSelect.selectedIndex].text}". Future questions will respect this role's document access.`);
 });
 
@@ -865,9 +869,9 @@ $('clearChatBtn').addEventListener('click', () => {
 
 // Global "/" shortcut to jump straight to the question box, like Slack/GitHub search.
 document.addEventListener('keydown', e => {
-  if(e.key === '/' && document.activeElement !== askInput && !askInput.disabled){
+  if(e.key === '/' && !document.activeElement?.matches('input,textarea,select,[contenteditable]') && !askInput.disabled){
     e.preventDefault();
-    askInput.focus();
+    window.showDocWorkspace?.();askInput.focus();
   }
 });
 
