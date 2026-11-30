@@ -179,14 +179,14 @@ body{background:#f5f6f8}.wrap{max-width:1500px;padding:0 24px}.topnav .inner{max
 
 /* Restrained glass surfaces and interaction motion */
 body{background:radial-gradient(ellipse at 95% 0,#e3eafb 0,transparent 40%),radial-gradient(ellipse at 0 100%,#e2f2ed 0,transparent 45%),#f5f6f8;background-attachment:fixed}.topnav{background:rgba(255,255,255,.86)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}#app,#eval{background:transparent!important}.app-grid .panel,.research-desk section,.card,.pnode,.metric-box{background:rgba(255,255,255,.92);box-shadow:0 3px 16px #243b6008}.btn,.topnav .links a,.chip,.dropzone{transition:background-color .16s,border-color .16s,box-shadow .16s,transform .16s}.btn:active,.chip:active{transform:scale(.98)}.btn-primary:hover{box-shadow:0 4px 14px #244eb12b}.page-view:not([hidden])>.wrap{animation:docEnter .23s ease-out}.msg:not(.system){animation:docEnter .18s ease-out}.loading-bar .fill{transition:width .3s ease-out}@keyframes docEnter{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}@media(max-width:700px){body{background-attachment:scroll}}
-</style>
+.daily-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.daily-grid .panel{min-width:0;padding:16px;background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:14px}.daily-grid label{display:block;margin:12px 0 5px;color:var(--muted);font-size:12px;font-weight:600}.daily-grid input,.daily-grid textarea{display:block;width:100%;min-width:0;max-width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);font:inherit}.daily-grid textarea{resize:vertical}.daily-grid p{font-size:12px;overflow-wrap:anywhere}.daily-grid #exactResults{max-height:420px;overflow:auto}.daily-grid .exact-row{padding:10px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}.daily-grid .exact-row p{margin:5px 0;white-space:pre-wrap}.daily-grid .research-actions{flex-wrap:wrap}@media(max-width:850px){.daily-grid{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 
 <nav class="topnav">
   <div class="inner">
     <div class="brand"><span class="dot"></span> DocuSense AI</div>
-    <div class="links"><a href="#app">Workspace</a><a href="#research-page">Notebook</a><a href="#eval">Evaluation</a><a href="#pipeline">Architecture</a></div>
+    <div class="links"><a href="#app">Workspace</a><a href="#research-page">Notebook</a><a href="#daily-tools">Daily tools</a><a href="#eval">Evaluation</a><a href="#pipeline">Architecture</a></div>
   </div>
 </nav>
 
@@ -245,7 +245,7 @@ body{background:radial-gradient(ellipse at 95% 0,#e3eafb 0,transparent 40%),radi
   </div>
 </section>
 
-<section id="research-page" class="page-view" hidden><div class="wrap"><div class="section-head"><h2>Research notebook</h2><p>Save questions, capture findings and export notes.</p></div><div id="researchMount"></div></div></section>
+<section id="daily-tools" class="page-view" hidden><div class="wrap"><div class="section-head"><h2>Daily tools</h2><p>Search your document library and work with text locally.</p></div><div class="daily-grid"><div class="panel"><h3>Exact document search</h3><label for="exactTerm">Keyword or phrase</label><input id="exactTerm" type="search" placeholder="e.g. manager approval" maxlength="200"><div class="research-actions"><button class="btn btn-primary btn-sm" id="exactRun">Find matches</button><button class="btn btn-ghost btn-sm" id="exactExport" disabled>Export matches</button></div><p class="research-hint">Searches loaded passages visible to the current access role. Does not use an AI answer.</p><p id="exactStatus" role="status"></p><div id="exactResults"></div></div><div class="panel"><h3>Text desk</h3><label for="dailyText">Paste text</label><textarea id="dailyText" rows="9" maxlength="100000" placeholder="Paste notes, an email or a list…"></textarea><p id="dailyStats" role="status">0 words · 0 characters · 0 non-empty lines</p><div class="research-actions"><button id="dailyClean" class="btn btn-ghost btn-sm">Clean spacing</button><button id="dailyDedup" class="btn btn-ghost btn-sm">Remove duplicate lines</button><button id="dailyDownload" class="btn btn-ghost btn-sm">Download TXT</button><button id="dailyCopy" class="btn btn-ghost btn-sm">Copy</button><button id="dailyClear" class="btn btn-ghost btn-sm">Clear</button></div><label for="dailyName">Document name (optional)</label><input id="dailyName" maxlength="100" placeholder="Pasted notes"><button class="btn btn-primary btn-sm" id="dailyIndex" style="margin-top:8px">Add to AI library</button><p id="dailyStatus" role="status" class="research-hint"></p></div></div></div></section><section id="research-page" class="page-view" hidden><div class="wrap"><div class="section-head"><h2>Research notebook</h2><p>Save questions, capture findings and export notes.</p></div><div id="researchMount"></div></div></section>
 <section id="pipeline" class="page-view" hidden>
   <div class="wrap">
     <div class="section-head">
@@ -881,10 +881,24 @@ document.addEventListener('keydown', e => {
 $('dropzone').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fileInput').click();}});
 renderDocs();
 initWorkspace({state,askInput,askQuestion,roleSelect,roleCanSee,renderDocs});
+
+function initDailyTools(){
+ const $=id=>document.getElementById(id);let matches=[];
+ const text=$('dailyText'),term=$('exactTerm');
+ function download(name,content,type='text/plain'){const u=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+ function stats(){const t=text.value;$('dailyStats').textContent=(t.trim()?t.trim().split(/\s+/).length:0)+' words · '+t.length+' characters · '+t.split(/\r?\n/).filter(x=>x.trim()).length+' non-empty lines';$('dailyStatus').textContent='';}
+ function clearSearch(){matches=[];$('exactResults').replaceChildren();$('exactExport').disabled=true;$('exactStatus').textContent='';}
+ function search(){clearSearch();const q=term.value.trim().toLocaleLowerCase();if(!q){$('exactStatus').textContent='Enter a search term.';return;}const eligible=state.chunks.filter(c=>state.docs.some(d=>d.id===c.docId&&d.status==='ready')&&roleCanSee(c.access,roleSelect.value));const seen=new Set();for(const c of eligible){const ix=c.text.toLocaleLowerCase().indexOf(q);if(ix<0)continue;const snippet=c.text.slice(Math.max(0,ix-100),Math.min(c.text.length,ix+q.length+150)),key=[c.docId,c.page,snippet].join('|');if(seen.has(key))continue;seen.add(key);matches.push({doc:c.docName,page:c.page,snippet,id:c.id});if(matches.length>=100)break;}$('exactStatus').textContent=matches.length?matches.length+(matches.length===100?'+':'')+' matching passages':'No matching passages. Load a document or try another phrase.';for(const m of matches){const row=document.createElement('div');row.className='exact-row';const title=document.createElement('strong');title.textContent=m.doc+' · page '+m.page;const snippet=document.createElement('p');snippet.textContent=m.snippet;const btn=document.createElement('button');btn.className='btn btn-ghost btn-sm';btn.textContent='Open passage';btn.onclick=()=>window.__openPassage(m.id);row.append(title,snippet,btn);$('exactResults').append(row);}$('exactExport').disabled=!matches.length;}
+ $('exactRun').onclick=search;term.oninput=clearSearch;term.onkeydown=e=>{if(e.key==='Enter')search();};$('exactExport').onclick=()=>download('docusense-exact-matches.json',JSON.stringify(matches.map(({doc,page,snippet})=>({doc,page,snippet})),null,2),'application/json');roleSelect.addEventListener('change',clearSearch);new MutationObserver(clearSearch).observe($('docList'),{childList:true});
+ text.oninput=stats;$('dailyClean').onclick=()=>{text.value=text.value.split(/\r?\n/).map(x=>x.trim().replace(/[ \t]+/g,' ')).join('\n').replace(/\n{3,}/g,'\n\n').trim();stats();};$('dailyDedup').onclick=()=>{const seen=new Set();text.value=text.value.split(/\r?\n/).filter(x=>{if(!x.trim())return true;const k=x.trim();if(seen.has(k))return false;seen.add(k);return true;}).join('\n');stats();};$('dailyDownload').onclick=()=>{if(text.value.trim())download('docusense-text.txt',text.value);else $('dailyStatus').textContent='Paste some text first.';};$('dailyCopy').onclick=async()=>{try{await navigator.clipboard.writeText(text.value);$('dailyStatus').textContent='Copied.';}catch{$('dailyStatus').textContent='Clipboard unavailable. Select and copy the text.';}};$('dailyClear').onclick=()=>{text.value='';stats();};
+ $('dailyIndex').onclick=async()=>{const content=text.value.trim(),name=$('dailyName').value.trim()||'Pasted notes';if(!content){$('dailyStatus').textContent='Paste some text first.';return;}const btn=$('dailyIndex');btn.disabled=true;$('dailyStatus').textContent='Indexing text…';try{await addDocFromText(name+'.txt',content,'public',name,false);const d=state.docs.findLast(x=>x.displayName===name);$('dailyStatus').textContent=d?.status==='ready'?'Added to workspace. Open Workspace to ask questions.':'Indexing did not complete. Check the workspace status.';}catch{$('dailyStatus').textContent='Indexing failed. Retry from the workspace.';}finally{btn.disabled=false;}};
+}
+initDailyTools();
+
 </script>
 <script>
 (function(){
- const pages=['app','research-page','eval','pipeline','readme-note'];
+ const pages=['app','research-page','daily-tools','eval','pipeline','readme-note'];
  function showPage(){
    const hash=location.hash.slice(1);const page=pages.includes(hash)?hash:'app';
    pages.forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=!(id===page||(page==='pipeline'&&id==='readme-note'));});
