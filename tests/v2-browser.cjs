@@ -7,6 +7,13 @@ const server=http.createServer((req,res)=>{let file;try{file=path.resolve(root,'
   await context.route('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2',r=>r.fulfill({contentType:'application/javascript',body:"export const env={};export async function pipeline(task){return task==='feature-extraction'?async()=>({data:new Float32Array([1,0,0])}):async()=>({answer:'eighteen days',score:0.8});}"}));
   await p.route('**/pdf.min.js',r=>r.fulfill({contentType:'application/javascript',body:'window.pdfjsLib={GlobalWorkerOptions:{}};'}));
 await p.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
+// Use real keyboard input to activate :focus-visible, then check link focus styling.
+await p.keyboard.press('Tab');
+const navLink=p.locator('a[href="#app"]').first();await navLink.focus();
+const keyboardFocus=await navLink.evaluate(el=>({visible:el.matches(':focus-visible'),outline:getComputedStyle(el).outlineStyle,width:parseFloat(getComputedStyle(el).outlineWidth),margin:parseFloat(getComputedStyle(el).scrollMarginBlockStart)}));
+assert.ok(keyboardFocus.visible && keyboardFocus.outline!=='none' && keyboardFocus.width>=2,'Keyboard navigation link needs visible focus');
+assert.ok(keyboardFocus.margin>=100,'Anchor focus must allow room for sticky navigation');
+
 
    await p.locator('#fileInput').setInputFiles({name:'policy.txt',mimeType:'text/plain',buffer:Buffer.from('The leave allowance is eighteen days. Requests require manager approval. This is an internal sample policy for regression checks only.')});
    await p.waitForFunction(()=>document.getElementById('libraryStats')?.textContent.includes('1 ready'));await p.locator('#docScope').selectOption({label:'policy.txt'});await p.locator('#askInput').fill('What is the leave allowance?');await p.locator('#askBtn').click();await p.waitForFunction(()=>!document.getElementById('askBtn').disabled);assert.match(await p.locator('#questionHistory').innerText(),/leave allowance/);await p.locator('a[href="#research-page"]').click();await p.locator('#questionHistory [data-save]').click();await p.locator('#savedOnly').click();assert.match(await p.locator('#questionHistory').innerText(),/leave allowance/);
